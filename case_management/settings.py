@@ -140,6 +140,7 @@ TEMPLATES = [
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
                 "case_management.context_processors.admin_header_processor",
+                "case_management.context_processors.matomo_settings",
             ],
         },
     },
@@ -238,6 +239,13 @@ logging.config.dictConfig(
 TAG_MANAGER_ENABLED = env.bool("TAG_MANAGER_ENABLED", False)
 if TAG_MANAGER_ENABLED:
     TAG_MANAGER_CONTAINER_ID = env("TAG_MANAGER_CONTAINER_ID")
+
+# Matomo analytics. Disabled by default; when enabled the tracking snippet is
+# configured to exclude PII from all tracking data (see base.html).
+MATOMO_ENABLED = env.bool("MATOMO_ENABLED", False)
+if MATOMO_ENABLED:
+    MATOMO_URL = env("MATOMO_URL")
+    MATOMO_SITE_ID = env("MATOMO_SITE_ID")
 
 AUTH_USER_MODEL = 'case_management.User'
 

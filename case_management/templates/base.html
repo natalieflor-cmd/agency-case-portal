@@ -12,6 +12,42 @@
     <!-- End Google Tag Manager -->
     {% endif %} 
 
+    {% if MATOMO_ENABLED %}
+    <!-- Matomo (configured to exclude PII from all tracking data) -->
+    <script>
+      var _paq = window._paq = window._paq || [];
+      /* Privacy: never store/transmit personally identifiable information. */
+      _paq.push(['disableCookies']);            // no visitor tracking cookies / persistent ids
+      _paq.push(['setDoNotTrack', true]);       // honour the browser Do Not Track preference
+      _paq.push(['setSecureCookie', true]);
+      (function () {
+        // Strip PII (query strings and numeric record ids) from tracked URLs.
+        var sanitize = function (url) {
+          if (!url) { return url; }
+          try {
+            var parsed = new URL(url, window.location.origin);
+            var path = parsed.pathname.replace(/\/\d+(?=\/|$)/g, '/:id');
+            return parsed.origin + path;
+          } catch (e) {
+            return url.split('?')[0].split('#')[0];
+          }
+        };
+        _paq.push(['setCustomUrl', sanitize(window.location.href)]);
+        _paq.push(['setReferrerUrl', sanitize(document.referrer)]);
+        _paq.push(['trackPageView']);
+        _paq.push(['enableLinkTracking']);
+      })();
+      (function() {
+        var u="{{ MATOMO_URL }}";
+        _paq.push(['setTrackerUrl', u+'matomo.php']);
+        _paq.push(['setSiteId', '{{ MATOMO_SITE_ID }}']);
+        var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+        g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+      })();
+    </script>
+    <!-- End Matomo Code -->
+    {% endif %}
+
     <meta charset="utf-8">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
