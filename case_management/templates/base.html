@@ -35,5 +35,39 @@
     {% endif %} 
 
     {% block content %}{% endblock %}
+
+    {% if MATOMO_ENABLED %}
+    <!-- Matomo Analytics — configured to exclude PII -->
+    <script>
+      var _paq = window._paq = window._paq || [];
+      _paq.push(["disableCookies"]);
+      _paq.push(["setDoNotTrack", true]);
+      _paq.push([function () {
+        var self = this;
+        function maskTitle() {
+          return document.title.replace(
+            /\b[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Z|a-z]{2,}\b/g, "[email]"
+          ).replace(
+            /\b(\+?\d[\d\-\s]{7,}\d)\b/g, "[phone]"
+          );
+        }
+        self.setDocumentTitle(maskTitle());
+      }]);
+      _paq.push(["trackPageView"]);
+      _paq.push(["enableLinkTracking"]);
+      (function () {
+        var u = "{{ MATOMO_URL }}";
+        if (u.charAt(u.length - 1) !== "/") u += "/";
+        _paq.push(["setTrackerUrl", u + "matomo.php"]);
+        _paq.push(["setSiteId", "{{ MATOMO_SITE_ID }}"]);
+        var d = document, g = d.createElement("script"),
+            s = d.getElementsByTagName("script")[0];
+        g.async = true; g.src = u + "matomo.js";
+        s.parentNode.insertBefore(g, s);
+      })();
+    </script>
+    <noscript><p><img referrerpolicy="no-referrer" src="{{ MATOMO_URL }}/matomo.php?idsite={{ MATOMO_SITE_ID }}&amp;rec=1" style="border:0;" alt="" /></p></noscript>
+    <!-- End Matomo Analytics -->
+    {% endif %}
   </body>
 </html>
