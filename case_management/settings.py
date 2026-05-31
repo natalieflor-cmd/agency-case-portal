@@ -26,12 +26,29 @@ PROJ_DIR = ROOT_DIR.path("case_management")
 
 env = environ.Env()
 
+def _sentry_before_send(event, hint):
+    """Strip PII from Sentry events before they leave the server."""
+    if "request" in event:
+        request = event["request"]
+        request.pop("cookies", None)
+        headers = request.get("headers", {})
+        for hdr in ("Authorization", "Cookie", "X-Forwarded-For"):
+            headers.pop(hdr, None)
+    user = event.get("user")
+    if user:
+        user.pop("email", None)
+        user.pop("ip_address", None)
+        user.pop("username", None)
+    return event
+
+
 if os.getenv("SENTRY_DSN"):
     sentry_sdk.init(
         dsn=env('SENTRY_DSN'),
         integrations=[DjangoIntegration()],
         traces_sample_rate=0.5,
-        send_default_pii=True,
+        send_default_pii=False,
+        before_send=_sentry_before_send,
     )
 
 # GENERAL
@@ -140,6 +157,7 @@ TEMPLATES = [
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
                 "case_management.context_processors.admin_header_processor",
+                "case_management.context_processors.matomo_processor",
             ],
         },
     },
@@ -238,6 +256,12 @@ logging.config.dictConfig(
 TAG_MANAGER_ENABLED = env.bool("TAG_MANAGER_ENABLED", False)
 if TAG_MANAGER_ENABLED:
     TAG_MANAGER_CONTAINER_ID = env("TAG_MANAGER_CONTAINER_ID")
+
+# Matomo analytics — privacy-first, PII excluded by default
+MATOMO_ENABLED = env.bool("MATOMO_ENABLED", False)
+if MATOMO_ENABLED:
+    MATOMO_URL = env("MATOMO_URL")
+    MATOMO_SITE_ID = env("MATOMO_SITE_ID")
 
 AUTH_USER_MODEL = 'case_management.User'
 

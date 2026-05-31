@@ -105,6 +105,9 @@ Undefined settings result in exceptions at startup to let you know they are not 
 | `DJANGO_SECRET_KEY` | undefined | String | Set this to something secret and unguessable in production. The security of your cookies and other crypto stuff in django depends on it. |
 | `TAG_MANAGER_CONTAINER_ID` | undefined | String | [Google Tag Manager](tagmanager.google.com) Container ID. [Use this to set up Google Analytics.](https://support.google.com/tagmanager/answer/6107124?hl=en). Requried unless `TAG_MANAGER_ENABLED` is set to `False` |
 | `TAG_MANAGER_ENABLED` | `False` | Boolean | Use this to disable the Tag Manager snippets, e.g. in dev or sandbox. |
+| `MATOMO_ENABLED` | `False` | Boolean | Set to `True` to enable Matomo analytics (cookies are disabled, IP anonymised server-side, and Do-Not-Track is honoured). |
+| `MATOMO_URL` | undefined | String | Base URL of the Matomo instance, e.g. `https://matomo.example.com`. Required when `MATOMO_ENABLED` is `True`. |
+| `MATOMO_SITE_ID` | undefined | String | Matomo numeric site ID. Required when `MATOMO_ENABLED` is `True`. |
 
 Database
 ---------
