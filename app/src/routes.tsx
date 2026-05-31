@@ -30,6 +30,8 @@ import LogsPage from "./pages/logs/list";
 import ReactGA from "react-ga4";
 import Hotjar from "@hotjar/browser";
 
+import { initMatomo, trackPageView } from "./matomo";
+
 import { UserInfo } from "./auth";
 
 import { isLoggedIn } from "./auth";
@@ -45,12 +47,19 @@ if (process.env.REACT_APP_HOTJAR_ID) {
   Hotjar.init(Number(process.env.REACT_APP_HOTJAR_ID), 6);
 }
 
+initMatomo();
+
 function Routes() {
   const [id, setId] = React.useState<number>();
   const history = useHistory();
   history.listen((location) => {
     ReactGA.set({ page: location.pathname });
+    trackPageView(location.pathname + location.search);
   });
+
+  React.useEffect(() => {
+    trackPageView(window.location.pathname + window.location.search);
+  }, []);
 
   React.useEffect(() => {
     const userInfo = UserInfo.getInstance();

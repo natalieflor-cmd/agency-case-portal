@@ -10,6 +10,22 @@ Run `yarn install` to download all dependencies
 
 Run `cp .env.example .env` and set correct values.
 
+## Analytics
+
+Matomo is used for privacy-preserving analytics and is configured to exclude
+personally identifiable information (PII) from all tracking data:
+
+- tracking cookies are disabled (`disableCookies`) so no client-side identifiers
+  are stored,
+- the browser's "Do Not Track" preference is respected (`setDoNotTrack`),
+- no user ids are ever sent to Matomo, and
+- URLs are masked before tracking so record identifiers (e.g. `/clients/123`)
+  are never sent — only the route shape (e.g. `/clients/:id`) is recorded.
+
+Set `REACT_APP_MATOMO_URL` (the base URL of your Matomo instance) and
+`REACT_APP_MATOMO_SITE_ID` to enable it. Tracking is disabled when either value
+is unset.
+
 ## Available Scripts
 
 In the project directory, you can run:
