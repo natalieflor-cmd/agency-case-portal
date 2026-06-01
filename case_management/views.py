@@ -191,7 +191,21 @@ class LegalCaseViewSet(LoggedModelViewSet):
             next_id = LegalCase.objects.latest('id').id + 1
         except LegalCase.DoesNotExist:
             next_id = 1
-        case_office = CaseOffice.objects.get(pk=self.request.data['case_offices'][0])
+
+        case_offices = self.request.data.get('case_offices')
+        if not case_offices:
+            raise ValidationError({'case_offices': ['This field is required.']})
+        try:
+            case_office = CaseOffice.objects.get(pk=case_offices[0])
+        except CaseOffice.DoesNotExist:
+            raise ValidationError(
+                {
+                    'case_offices': [
+                        f'Invalid pk \"{case_offices[0]}\" - object does not exist.'
+                    ]
+                }
+            )
+
         case_office_code = case_office.case_office_code
         generated_case_number = (
             f'{case_office_code}/{time.strftime("%y%m")}/{str(next_id).zfill(4)}'
