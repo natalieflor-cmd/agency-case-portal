@@ -235,7 +235,7 @@ const Page = () => {
                 <ArrowBackIcon />
               </Button>
             </Grid>
-            <Grid item style={{ flexGrow: 1 }}>
+            <Grid item style={{ flexGrow: 1, minWidth: 0, overflow: "hidden" }}>
               <Typography variant="h5" className={classes.lineHeightSmall}>
                 {legalCase && (
                   <strong>
