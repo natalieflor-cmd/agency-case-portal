@@ -330,6 +330,8 @@ export const useStyles = makeStyles((theme: Theme) =>
     selectStatus: {
       display: "flex",
       flexDirection: "row",
+      minWidth: 0,
+      alignItems: "center",
       [theme.breakpoints.down("xs")]: {
         flexDirection: "column",
         "&>:nth-child(2)": {
@@ -388,6 +390,8 @@ export const useStyles = makeStyles((theme: Theme) =>
     },
     lineHeightSmall: {
       lineHeight: "1",
+      overflow: "hidden",
+      textOverflow: "ellipsis",
     },
     pageBarTemp: {
       marginTop: "-24px",
@@ -458,12 +462,14 @@ export const useStyles = makeStyles((theme: Theme) =>
       position: "relative",
       "&>:first-child": {
         order: 1,
+        minWidth: 0,
         [theme.breakpoints.down("sm")]: {
           order: 2,
         },
       },
       "&>:last-child": {
         order: 2,
+        minWidth: 0,
         [theme.breakpoints.down("sm")]: {
           order: 1,
         },

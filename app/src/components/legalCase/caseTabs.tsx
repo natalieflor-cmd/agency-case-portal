@@ -125,7 +125,6 @@ export default function CaseTabs(props: Props) {
           value={value}
           onChange={handleChange}
           aria-label="tab panels"
-          centered
           variant="fullWidth"
         >
           <Tab
