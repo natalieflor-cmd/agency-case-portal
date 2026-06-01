@@ -267,3 +267,19 @@ LOGIN_REDIRECT_URL = "/admin/"
 LOGOUT_REDIRECT_URL = "/"
 
 LOGO_URL = os.getenv("LOGO_URL", None)
+
+# Certificate Expiration Monitoring
+# -----------------------------------
+# List of domains to monitor for SSL/TLS certificate expiry.
+# Can be overridden via the management command --domains flag.
+CERT_MONITOR_DOMAINS = env.list("CERT_MONITOR_DOMAINS", default=[])
+
+# Number of days before expiry to raise a warning-level alert.
+CERT_MONITOR_WARNING_DAYS = env.int("CERT_MONITOR_WARNING_DAYS", default=30)
+
+# Number of days before expiry to raise a critical-level alert.
+CERT_MONITOR_CRITICAL_DAYS = env.int("CERT_MONITOR_CRITICAL_DAYS", default=14)
+
+# Email addresses to notify on certificate expiry alerts.
+# Falls back to ADMINS setting if not configured.
+CERT_MONITOR_ALERT_EMAILS = env.list("CERT_MONITOR_ALERT_EMAILS", default=[])
