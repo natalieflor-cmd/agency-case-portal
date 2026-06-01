@@ -12,6 +12,7 @@ from django.conf.urls.static import static
 
 
 from . import views
+from case_management.views import health_check
 from case_management.views import (
     LegalCaseReferralViewSet,
     LegalCaseViewSet,
@@ -74,6 +75,7 @@ schema_view = get_schema_view(
 )
 
 urlpatterns = [
+    path("health/", health_check, name="health_check"),
     path("", views.Index.as_view(), name="index"),
     path("admin/", admin.site.urls),
     path('api/v1/authenticate', CustomObtainAuthToken.as_view()),

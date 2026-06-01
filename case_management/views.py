@@ -20,7 +20,7 @@ from django.db import connection
 
 from django.contrib.auth.models import AnonymousUser
 
-from django.http import HttpResponseBadRequest
+from django.http import HttpResponseBadRequest, JsonResponse
 
 from case_management.auth import (
     InAdminGroup,
@@ -68,6 +68,21 @@ from case_management.models import (
 from case_management import queries
 
 import time
+
+
+@api_view(["GET"])
+@authentication_classes([])
+@permission_classes([])
+def health_check(request):
+    status_code = 200
+    result = {"status": "ok", "database": "ok"}
+    try:
+        connection.ensure_connection()
+    except Exception as e:
+        result["status"] = "error"
+        result["database"] = str(e)
+        status_code = 503
+    return JsonResponse(result, status=status_code)
 
 
 def get_user(request):
