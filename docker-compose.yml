@@ -15,11 +15,11 @@ services:
     depends_on:
       - db
     environment:
-      - DATABASE_URL=postgresql://case_management:devpassword@db/case_management
+      - DATABASE_URL=postgresql://case_management:${POSTGRES_PASSWORD:-devpassword}@db/case_management
       - DJANGO_DEBUG=True
       - NODE_ENV=development
       - DJANGO_DEBUG_TOOLBAR
-      - DJANGO_SECRET_KEY=not-secret-in-dev
+      - DJANGO_SECRET_KEY=${DJANGO_SECRET_KEY:-not-secret-in-dev}
       - DJANGO_WHITENOISE_AUTOREFRESH=True
       - TAG_MANAGER_ENABLED=False
       - APP_URL="https://app.casefile.org.za"
@@ -31,7 +31,7 @@ services:
     image: postgres:11.6
     environment:
       - POSTGRES_USER=case_management
-      - POSTGRES_PASSWORD=devpassword
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-devpassword}
       - POSTGRES_DB=case_management
     ports:
       - "5433:5432"

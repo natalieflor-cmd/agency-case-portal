@@ -3,7 +3,10 @@
   "stack": "container",
   "env": {
     "DJANGO_DEBUG": 1,
-    "DJANGO_SECRET_KEY": "default-change-me"
+    "DJANGO_SECRET_KEY": {
+      "description": "Django cryptographic signing key. Must be unique and unpredictable.",
+      "generator": "secret"
+    }
   },
   "environments": {
     "review": {
